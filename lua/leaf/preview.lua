@@ -99,7 +99,9 @@ function M.open(file)
 
 	local opts = config.get()
 	if vim.fn.executable(opts.cmd) == 0 then
-		notify_error("'" .. opts.cmd .. "' is not executable. Is leaf installed? (:checkhealth leaf)")
+		notify_error(
+			"'" .. opts.cmd .. "' is not executable. Is leaf installed? (:checkhealth leaf)"
+		)
 		return
 	end
 

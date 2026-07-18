@@ -13,13 +13,10 @@ function M.check()
 			health.ok(("'%s' is executable"):format(cmd))
 		end
 	else
-		health.error(
-			("'%s' is not executable"):format(cmd),
-			{
-				"Install leaf: https://github.com/rivolink/leaf",
-				"Or point `cmd` in require('leaf').setup() to the leaf binary",
-			}
-		)
+		health.error(("'%s' is not executable"):format(cmd), {
+			"Install leaf: https://github.com/rivolink/leaf",
+			"Or point `cmd` in require('leaf').setup() to the leaf binary",
+		})
 	end
 end
 
