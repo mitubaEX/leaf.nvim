@@ -3,15 +3,20 @@
 Neovim integration for [leaf](https://github.com/rivolink/leaf) — a terminal
 Markdown previewer with a GUI-like experience.
 
-Toggle a live preview of the current file in a vertical split. leaf's own
-`--watch` mode reloads the preview every time you save, so the plugin stays a
-thin wrapper: no timers, no autocommands on your buffers, no surprises.
+Toggle a live preview of the current file in a vertical split. Two modes:
+
+- **buffer** (default): render leaf's output into a normal scratch buffer.
+  Refreshes on `:w`. Scrolling, `/`, yank — everything nvim does — just works.
+- **terminal**: run `leaf --watch` inside an embedded terminal. Full TUI, but
+  no scrolling since leaf continuously redraws.
 
 ## Requirements
 
 - Neovim >= 0.11
 - The [leaf](https://github.com/rivolink/leaf) binary on your `$PATH`
   (or point `cmd` at it)
+- Optional: [baleia.nvim](https://github.com/m00qek/baleia.nvim) for
+  ANSI-colored output in buffer mode (without it, colors are stripped)
 
 ## Installation
 
@@ -59,8 +64,11 @@ Lua API: `require("leaf").toggle()` / `.open()` / `.close()`.
 
 ```lua
 require("leaf").setup({
+  mode = "buffer",       -- "buffer" (scratch buffer, scrollable) | "terminal"
   cmd = "leaf",          -- path to the leaf executable
-  args = { "--watch" },  -- arguments passed to leaf (file path is appended)
+  args = { "--watch" },  -- passed to leaf; in buffer mode `--watch`/`-w` are stripped
+                         -- and `--inline` is auto-injected (use `args = { "--inline", "plain" }`
+                         -- to force plain output, or `{ "--theme", "dark", "--inline" }` etc.)
   width = 0.4,           -- 0-1: ratio of total columns, >= 2: absolute columns
   focus = false,         -- move the cursor into the preview when it opens
 })
@@ -68,6 +76,9 @@ require("leaf").setup({
 
 Any file with a path is passed straight to leaf — which files render is
 governed by leaf's own config (see its `extras` option), not by the plugin.
+
+In buffer mode, the preview refreshes when the source file is written
+(`BufWritePost`). In terminal mode, leaf's own `--watch` handles refresh.
 
 Run `:checkhealth leaf` if something doesn't work.
 

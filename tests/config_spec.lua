@@ -7,10 +7,16 @@ describe("leaf.config", function()
 
 	it("provides defaults without setup()", function()
 		local opts = config.get()
+		assert.are.same("buffer", opts.mode)
 		assert.are.same("leaf", opts.cmd)
 		assert.are.same({ "--watch" }, opts.args)
 		assert.are.same(0.4, opts.width)
 		assert.are.same(false, opts.focus)
+	end)
+
+	it("accepts mode override", function()
+		config.setup({ mode = "terminal" })
+		assert.are.same("terminal", config.get().mode)
 	end)
 
 	it("merges user options over defaults", function()

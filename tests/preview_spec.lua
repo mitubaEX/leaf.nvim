@@ -33,7 +33,7 @@ describe("leaf.preview", function()
 		vim.cmd("enew")
 		config.reset()
 		-- long-running stand-in for leaf: `tail -f <file>` never exits on its own
-		config.setup({ cmd = "tail", args = { "-f" } })
+		config.setup({ mode = "terminal", cmd = "tail", args = { "-f" } })
 		notifications = {}
 		---@diagnostic disable-next-line: duplicate-set-field
 		vim.notify = function(msg, level)
@@ -59,7 +59,7 @@ describe("leaf.preview", function()
 	end)
 
 	it("moves focus into the preview when focus = true", function()
-		config.setup({ cmd = "tail", args = { "-f" }, focus = true })
+		config.setup({ mode = "terminal", cmd = "tail", args = { "-f" }, focus = true })
 		vim.cmd("edit " .. make_file())
 		local start_win = api.nvim_get_current_win()
 
@@ -131,7 +131,7 @@ describe("leaf.preview", function()
 
 	it("closes the window when the process exits on its own", function()
 		-- stand-in that exits immediately, like pressing q inside leaf
-		config.setup({ cmd = "sh", args = { "-c", "exit 0", "leaf-mock" } })
+		config.setup({ mode = "terminal", cmd = "sh", args = { "-c", "exit 0", "leaf-mock" } })
 		vim.cmd("edit " .. make_file())
 
 		preview.toggle()
@@ -144,7 +144,7 @@ describe("leaf.preview", function()
 	end)
 
 	it("applies ratio width", function()
-		config.setup({ cmd = "tail", args = { "-f" }, width = 0.5 })
+		config.setup({ mode = "terminal", cmd = "tail", args = { "-f" }, width = 0.5 })
 		vim.cmd("edit " .. make_file())
 
 		preview.toggle()
@@ -154,7 +154,7 @@ describe("leaf.preview", function()
 	end)
 
 	it("applies absolute column width", function()
-		config.setup({ cmd = "tail", args = { "-f" }, width = 30 })
+		config.setup({ mode = "terminal", cmd = "tail", args = { "-f" }, width = 30 })
 		vim.cmd("edit " .. make_file())
 
 		preview.toggle()
@@ -163,7 +163,7 @@ describe("leaf.preview", function()
 	end)
 
 	it("notifies an error when the executable is missing", function()
-		config.setup({ cmd = "definitely-not-a-real-binary-xyz" })
+		config.setup({ mode = "terminal", cmd = "definitely-not-a-real-binary-xyz" })
 		vim.cmd("edit " .. make_file())
 
 		preview.toggle()

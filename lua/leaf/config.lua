@@ -1,9 +1,13 @@
 local M = {}
 
 local defaults = {
+	-- Rendering backend: "buffer" (scratch buffer, scrollable) | "terminal" (leaf's TUI)
+	mode = "buffer",
 	-- Path to the leaf executable
 	cmd = "leaf",
-	-- Extra arguments passed to leaf (the file path is appended last)
+	-- Extra arguments passed to leaf (the file path is appended last).
+	-- In buffer mode, `--watch` / `-w` are stripped automatically since updates
+	-- are driven by nvim's BufWritePost.
 	args = { "--watch" },
 	-- Preview window width: 0-1 = ratio of current columns, >=2 = columns
 	width = 0.4,
