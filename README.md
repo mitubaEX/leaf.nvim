@@ -9,7 +9,7 @@ thin wrapper: no timers, no autocommands on your buffers, no surprises.
 
 ## Requirements
 
-- Neovim >= 0.10
+- Neovim >= 0.11
 - The [leaf](https://github.com/rivolink/leaf) binary on your `$PATH`
   (or point `cmd` at it)
 
@@ -18,14 +18,14 @@ thin wrapper: no timers, no autocommands on your buffers, no surprises.
 ```lua
 -- lazy.nvim
 {
-  "yourusername/leaf.nvim",
+  "mitubaEX/leaf.nvim",
   cmd = "LeafToggle",
   opts = {},
 }
 
 -- packer
 use {
-  "yourusername/leaf.nvim",
+  "mitubaEX/leaf.nvim",
   config = function()
     require("leaf").setup()
   end,
