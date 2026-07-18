@@ -1,0 +1,41 @@
+local config = require("leaf.config")
+
+describe("leaf.config", function()
+	before_each(function()
+		config.reset()
+	end)
+
+	it("provides defaults without setup()", function()
+		local opts = config.get()
+		assert.are.same("leaf", opts.cmd)
+		assert.are.same({ "--watch" }, opts.args)
+		assert.are.same(0.4, opts.width)
+		assert.are.same(false, opts.focus)
+	end)
+
+	it("merges user options over defaults", function()
+		config.setup({ cmd = "/usr/local/bin/leaf", width = 80 })
+		local opts = config.get()
+		assert.are.same("/usr/local/bin/leaf", opts.cmd)
+		assert.are.same(80, opts.width)
+		-- untouched keys keep their defaults
+		assert.are.same({ "--watch" }, opts.args)
+		assert.are.same(false, opts.focus)
+	end)
+
+	it("replaces args entirely instead of merging by index", function()
+		config.setup({ args = {} })
+		assert.are.same({}, config.get().args)
+	end)
+
+	it("accepts setup() with no arguments", function()
+		config.setup()
+		assert.are.same("leaf", config.get().cmd)
+	end)
+
+	it("resets to defaults", function()
+		config.setup({ cmd = "other" })
+		config.reset()
+		assert.are.same("leaf", config.get().cmd)
+	end)
+end)
